@@ -99,6 +99,10 @@ that image runs alongside the other services.
   [`HomePageContent.razor.css`](../apps/landing/Pages/HomePageContent.razor.css),
   make up the hero, product-board mockup, developer pitch, pricing cards, and
   closing call to action.
+- The home page sets its SEO title and description in `Index.cshtml`.
+  [`Pages/Shared/_Layout.cshtml`](../apps/landing/Pages/Shared/_Layout.cshtml)
+  renders canonical, Open Graph, and Twitter metadata for each Razor page, and
+  `HomePageContent.razor` includes JSON-LD for the Bugiz software and pricing plans.
 - [`apps/landing/Pages/Shared/ButtonView.razor`](../apps/landing/Pages/Shared/ButtonView.razor)
   is a reusable Blazor button component. Its `ChildContent` parameter accepts
   arbitrary button content, `Color` selects a Bootstrap button variant through

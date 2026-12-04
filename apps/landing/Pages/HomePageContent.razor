@@ -1,4 +1,10 @@
+@using System.Collections.Generic
+@using System.Text.Json
+@using Microsoft.AspNetCore.Components
+
 <div class="home-page">
+    <script type="application/ld+json">@((MarkupString)ProductStructuredData)</script>
+
     <section class="hero">
         <div class="hero-inner">
             <div class="hero-copy">
@@ -8,7 +14,7 @@
                     <span class="hero-highlight">All in one place</span>
                 </h1>
                 <p class="hero-description">
-                    Efficiently manage your projects, team and tasks, and boost productivity.
+                    Efficiently manage projects, teams, bugs, and tasks. Track owners, priorities, and progress across a single project board.
                 </p>
                 <a class="demo-button" href="/app/">Free Demo App</a>
 
@@ -19,6 +25,46 @@
                     <li><span class="tech-icon asp">ASP</span><strong>ASP.NET Core</strong></li>
                 </ul>
             </div>
+
+            @code {
+                private static readonly string ProductStructuredData = JsonSerializer.Serialize(
+                    new Dictionary<string, object>
+                    {
+                        ["@context"] = "https://schema.org",
+                        ["@type"] = "SoftwareApplication",
+                        ["name"] = "Bugiz",
+                        ["applicationCategory"] = "BusinessApplication",
+                        ["operatingSystem"] = "Web",
+                        ["description"] = "Bug tracking and project management for developers and teams.",
+                        ["offers"] = new[]
+                        {
+                            new Dictionary<string, string>
+                            {
+                                ["@type"] = "Offer",
+                                ["name"] = "Individual hobbyists",
+                                ["price"] = "0",
+                                ["priceCurrency"] = "USD",
+                                ["description"] = "Free plan for personal hobby projects."
+                            },
+                            new Dictionary<string, string>
+                            {
+                                ["@type"] = "Offer",
+                                ["name"] = "Group of open source developers",
+                                ["price"] = "0",
+                                ["priceCurrency"] = "USD",
+                                ["description"] = "Free plan for hobby and open source projects."
+                            },
+                            new Dictionary<string, string>
+                            {
+                                ["@type"] = "Offer",
+                                ["name"] = "Corporate",
+                                ["price"] = "12",
+                                ["priceCurrency"] = "USD",
+                                ["description"] = "Corporate plan priced per member per month."
+                            }
+                        }
+                    });
+            }
 
             <div class="hero-visual" role="img" aria-label="Bugiz project board with task columns and reminders">
                 <div class="board-window">
