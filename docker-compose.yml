@@ -12,27 +12,80 @@ services:
       - api
     networks:
       - edge
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./infra/proxy/nginx.conf
+          target: /etc/nginx/conf.d/default.conf
+        - action: rebuild
+          path: ./infra/proxy/Dockerfile
 
   landing:
     build:
       context: ./apps/landing
+      target: development
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_HTTP_PORTS: "8080"
     networks:
       - edge
+    develop:
+      watch:
+        - action: sync
+          path: ./apps/landing
+          target: /src
+          ignore:
+            - bin/
+            - obj/
+            - .vs/
+            - Dockerfile
+            - .dockerignore
+            - Platform.Landing.csproj
+        - action: rebuild
+          path: ./apps/landing/Platform.Landing.csproj
+        - action: rebuild
+          path: ./apps/landing/Dockerfile
+        - action: rebuild
+          path: ./apps/landing/.dockerignore
 
   web:
     build:
       context: ./apps/web
+      target: development
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
     networks:
       - edge
+    develop:
+      watch:
+        - action: sync
+          path: ./apps/web
+          target: /app
+          ignore:
+            - node_modules/
+            - dist/
+            - package.json
+            - package-lock.json
+            - vite.config.ts
+            - Dockerfile
+            - .dockerignore
+            - nginx.conf
+        - action: sync+restart
+          path: ./apps/web/vite.config.ts
+          target: /app/vite.config.ts
+        - action: rebuild
+          path: ./apps/web/package.json
+        - action: rebuild
+          path: ./apps/web/package-lock.json
+        - action: rebuild
+          path: ./apps/web/Dockerfile
+        - action: rebuild
+          path: ./apps/web/.dockerignore
 
   api:
     build:
       context: ./services/api
+      target: development
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_HTTP_PORTS: "8080"
@@ -43,6 +96,24 @@ services:
     networks:
       - edge
       - data
+    develop:
+      watch:
+        - action: sync
+          path: ./services/api
+          target: /src
+          ignore:
+            - bin/
+            - obj/
+            - .vs/
+            - Dockerfile
+            - .dockerignore
+            - Platform.Api.csproj
+        - action: rebuild
+          path: ./services/api/Platform.Api.csproj
+        - action: rebuild
+          path: ./services/api/Dockerfile
+        - action: rebuild
+          path: ./services/api/.dockerignore
 
   postgres:
     image: postgres:17-alpine

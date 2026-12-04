@@ -1,3 +1,12 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS development
+WORKDIR /src
+COPY Platform.Landing.csproj ./
+RUN dotnet restore Platform.Landing.csproj
+COPY . .
+ENV ASPNETCORE_HTTP_PORTS=8080
+EXPOSE 8080
+CMD ["dotnet", "watch", "run", "--project", "Platform.Landing.csproj", "--no-launch-profile", "--urls", "http://0.0.0.0:8080"]
+
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY Platform.Landing.csproj ./
