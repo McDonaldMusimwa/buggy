@@ -1,0 +1,87 @@
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(56 92 162 / 20%), transparent 36rem),
+    #101827;
+  color: #f3f6fc;
+}
+
+.topbar {
+  align-items: center;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.5rem, 6vw, 6rem);
+}
+
+.brand {
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.environment {
+  color: #a7b3c9;
+  font-size: 0.9rem;
+}
+
+.welcome {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(6rem, 18vh, 12rem) 1.5rem 5rem;
+}
+
+.eyebrow {
+  color: #8fb9ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+  margin: 1.5rem 0;
+  max-width: 12ch;
+}
+
+.intro {
+  color: #b7c1d2;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 36rem;
+}
+
+.status-card {
+  align-items: center;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 0.75rem;
+  display: inline-flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 0.9rem 1rem;
+  text-transform: capitalize;
+}
+
+.status-dot {
+  background: #eab656;
+  border-radius: 50%;
+  height: 0.65rem;
+  width: 0.65rem;
+}
+
+.status-dot.available {
+  background: #55d6a0;
+}
+
+.status-dot.unavailable {
+  background: #ff7777;
+}
