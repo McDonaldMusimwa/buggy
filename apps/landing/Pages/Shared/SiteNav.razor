@@ -1,0 +1,47 @@
+@using Microsoft.AspNetCore.Components
+
+<nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+        <a class="brand" href="/" aria-label="Bugiz home">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M13 7.5 10 4m9 3.5L22 4M8.5 13H4m4.5 6H4m19.5-6H28m-4.5 6H28M16 5V2" />
+                <path d="M11 11.5c0-2.2 2-3.5 5-3.5s5 1.3 5 3.5v9c0 3-2.2 5.5-5 5.5s-5-2.5-5-5.5v-9Z" />
+                <path d="M11 15h10m-10 4h10" />
+            </svg>
+            <span>bugiz</span>
+        </a>
+
+        <button class="nav-toggle"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-controls="primary-navigation"
+                aria-expanded="false"
+                data-nav-toggle>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <div class="nav-links" id="primary-navigation">
+            <a class="@LinkClass("/Index")" href="/" aria-current="@AriaCurrent("/Index")">Home</a>
+            <a class="@LinkClass("/Features")" href="/Features" aria-current="@AriaCurrent("/Features")">Features</a>
+            <a class="@LinkClass("/About")" href="/About" aria-current="@AriaCurrent("/About")">About</a>
+            <a class="@LinkClass("/Signin")" href="/Signin" aria-current="@AriaCurrent("/Signin")">Sign in</a>
+            <ButtonView Href="/app/" Color="ButtonColor.Accent">Demo App</ButtonView>
+        </div>
+    </div>
+</nav>
+
+@code {
+    [Parameter]
+    public string? ActivePage { get; set; }
+
+    private bool IsActive(string page) =>
+        string.Equals(ActivePage, page, StringComparison.OrdinalIgnoreCase);
+
+    private string LinkClass(string page) =>
+        IsActive(page) ? "nav-link active" : "nav-link";
+
+    private string? AriaCurrent(string page) =>
+        IsActive(page) ? "page" : null;
+}
