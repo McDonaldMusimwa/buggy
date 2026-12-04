@@ -93,6 +93,12 @@ that image runs alongside the other services.
   static assets, and the ASP.NET Core request pipeline.
 - [`apps/landing/Pages`](../apps/landing/Pages/) contains the Razor Pages. The
   shared page layout is in `Pages/Shared/`.
+- [`apps/landing/Pages/Index.cshtml`](../apps/landing/Pages/Index.cshtml) hosts
+  [`HomePageContent.razor`](../apps/landing/Pages/HomePageContent.razor) using
+  static server-side rendering. The component and its isolated stylesheet,
+  [`HomePageContent.razor.css`](../apps/landing/Pages/HomePageContent.razor.css),
+  make up the hero, product-board mockup, developer pitch, pricing cards, and
+  closing call to action.
 - [`apps/landing/wwwroot`](../apps/landing/wwwroot/) contains public static
   assets such as CSS, JavaScript, and images.
 - [`apps/landing/Platform.Landing.csproj`](../apps/landing/Platform.Landing.csproj)

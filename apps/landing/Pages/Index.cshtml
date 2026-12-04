@@ -1,11 +1,7 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Welcome";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Your platform starts here.</h1>
-    <p class="lead">The landing page and application are ready to build on.</p>
-    <a class="btn btn-primary" href="/app/">Open the app</a>
-</div>
+<component type="typeof(Platform.Landing.Pages.HomePageContent)" render-mode="Static" />
