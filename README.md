@@ -7,13 +7,20 @@ and an Nginx reverse proxy.
 
 1. Copy `.env.example` to `.env`.
 2. Replace `POSTGRES_PASSWORD` with a strong local development password.
-3. Start the stack with `docker compose up --build`.
+3. Start the stack with `docker compose up --watch`.
 4. Open `http://localhost:8080` (or the port configured by `HTTP_PORT`).
 
 The proxy serves the Razor Pages landing site at `/`, the React SPA at `/app/`, and
 the API at `/api/`. For example, `/api/health` returns the API health response.
 PostgreSQL is not exposed on the host; only the API shares its internal network.
 Its data persists in the `postgres-data` volume.
+
+Compose Watch syncs landing and API source into .NET SDK containers running
+`dotnet watch`, and syncs React source into the Vite development server. Project
+dependencies and Dockerfile changes rebuild only the affected service; proxy
+configuration changes restart only the proxy. PostgreSQL has no watch rules, so
+source edits do not restart its container. To monitor an already-running stack
+without asking Compose to start it again, use `docker compose watch --no-up`.
 
 ## Project layout
 
