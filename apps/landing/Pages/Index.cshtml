@@ -1,11 +1,8 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Welcome";
+    ViewData["Title"] = "Bugiz | Bug Tracking and Project Management for Developers";
+    ViewData["Description"] = "Track bugs, organize tasks, and manage projects with Bugiz, a project management tool built for developers.";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Your platform starts here.</h1>
-    <p class="lead">The landing page and application are ready to build on.</p>
-    <a class="btn btn-primary" href="/app/">Open the app</a>
-</div>
+<component type="typeof(Platform.Landing.Pages.HomePageContent)" render-mode="Static" />
