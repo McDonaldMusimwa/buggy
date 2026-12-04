@@ -1,0 +1,32 @@
+.btn-accent {
+    align-items: center;
+    background-color: #c2f455;
+    border: 1px solid #c2f455;
+    border-radius: 0.4rem;
+    color: #07120a;
+    display: inline-flex;
+    font-size: 1rem;
+    font-weight: 700;
+    justify-content: center;
+    line-height: 1.4;
+    padding: 0.85rem 1.4rem;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-accent:hover {
+    background-color: #d0ff68;
+    border-color: #d0ff68;
+    color: #07120a;
+}
+
+.btn-accent:focus-visible {
+    outline: 3px solid #f4ffd8;
+    outline-offset: 3px;
+}
+
+.btn-accent[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+    pointer-events: none;
+}

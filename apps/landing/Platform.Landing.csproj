@@ -7,4 +7,4 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
-<ItemGroup><Content Include="Pages/Features.cshtml" /><Content Include="Pages/About.cshtml" /><Content Include="Pages/Signin.cshtml" /></ItemGroup></Project>
+</Project>

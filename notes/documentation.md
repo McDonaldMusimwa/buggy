@@ -93,6 +93,31 @@ that image runs alongside the other services.
   static assets, and the ASP.NET Core request pipeline.
 - [`apps/landing/Pages`](../apps/landing/Pages/) contains the Razor Pages. The
   shared page layout is in `Pages/Shared/`.
+- [`apps/landing/Pages/Shared/ButtonView.razor`](../apps/landing/Pages/Shared/ButtonView.razor)
+  is a reusable Blazor button component. Its `ChildContent` parameter accepts
+  arbitrary button content, `Color` selects a Bootstrap button variant through
+  [`ButtonColor.cs`](../apps/landing/Pages/Shared/ButtonColor.cs), `Href` turns
+  it into a link, and `OnClick` and `Disabled` control its button behavior.
+- [`apps/landing/Pages/Shared/SiteNav.razor`](../apps/landing/Pages/Shared/SiteNav.razor)
+  and [`SiteFooter.razor`](../apps/landing/Pages/Shared/SiteFooter.razor) are
+  shared site components. The nav uses the reusable button for its Demo App link.
+  Their `.razor.css` files define component-scoped styling. On mobile, the nav
+  toggles its links with an accessible hamburger control managed by
+  [`wwwroot/js/site.js`](../apps/landing/wwwroot/js/site.js).
+
+  Example button usage inside a `.razor` component:
+
+  ```razor
+  @using Platform.Landing.Pages.Shared
+
+  <ButtonView Color="ButtonColor.Success" OnClick="SaveChanges">
+      Save changes
+  </ButtonView>
+  ```
+
+  The landing project primarily uses Razor Pages. `Program.cs` registers Razor
+  component rendering, and `_Layout.cshtml` renders the nav and footer components
+  with static server-side rendering.
 - [`apps/landing/wwwroot`](../apps/landing/wwwroot/) contains public static
   assets such as CSS, JavaScript, and images.
 - [`apps/landing/Platform.Landing.csproj`](../apps/landing/Platform.Landing.csproj)
