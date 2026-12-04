@@ -101,7 +101,9 @@ that image runs alongside the other services.
 - [`apps/landing/Pages/Shared/SiteNav.razor`](../apps/landing/Pages/Shared/SiteNav.razor)
   and [`SiteFooter.razor`](../apps/landing/Pages/Shared/SiteFooter.razor) are
   shared site components. The nav uses the reusable button for its Demo App link.
-  Their `.razor.css` files define component-scoped styling.
+  Their `.razor.css` files define component-scoped styling. On mobile, the nav
+  toggles its links with an accessible hamburger control managed by
+  [`wwwroot/js/site.js`](../apps/landing/wwwroot/js/site.js).
 
   Example button usage inside a `.razor` component:
 

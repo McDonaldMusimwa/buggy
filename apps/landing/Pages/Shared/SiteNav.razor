@@ -11,7 +11,18 @@
             <span>bugiz</span>
         </a>
 
-        <div class="nav-links">
+        <button class="nav-toggle"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-controls="primary-navigation"
+                aria-expanded="false"
+                data-nav-toggle>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <div class="nav-links" id="primary-navigation">
             <a class="@LinkClass("/Index")" href="/" aria-current="@AriaCurrent("/Index")">Home</a>
             <a class="@LinkClass("/Features")" href="/Features" aria-current="@AriaCurrent("/Features")">Features</a>
             <a class="@LinkClass("/About")" href="/About" aria-current="@AriaCurrent("/About")">About</a>
