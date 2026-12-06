@@ -32,3 +32,23 @@ if (menuToggle instanceof HTMLButtonElement && navLinks) {
         }
     });
 }
+
+document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+    if (!(toggle instanceof HTMLButtonElement)) {
+        return;
+    }
+
+    const inputId = toggle.getAttribute("data-password-toggle");
+    const passwordInput = inputId ? document.getElementById(inputId) : null;
+    if (!(passwordInput instanceof HTMLInputElement)) {
+        return;
+    }
+
+    toggle.addEventListener("click", () => {
+        const isVisible = passwordInput.type === "text";
+        passwordInput.type = isVisible ? "password" : "text";
+        toggle.textContent = isVisible ? "Show" : "Hide";
+        toggle.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+        toggle.setAttribute("aria-pressed", String(!isVisible));
+    });
+});

@@ -1,0 +1,93 @@
+@using Microsoft.AspNetCore.Components
+
+<div class="auth-page">
+    <div class="auth-shell">
+        <aside class="auth-welcome">
+            @if (IsSignUp)
+            {
+                <p class="auth-eyebrow">Get started</p>
+                <h1>A clearer way to move work forward</h1>
+                <p class="auth-welcome-copy">Start your 14-day Pro trial and bring your team's work into one place.</p>
+                <ul class="auth-benefits">
+                    <li>Full Pro access for 14 days</li>
+                    <li>Plan work, bugs and Jobs together</li>
+                    <li>No credit card required</li>
+                </ul>
+            }
+            else
+            {
+                <p class="auth-eyebrow">Welcome back</p>
+                <h1>Pick up where you left off</h1>
+                <p class="auth-welcome-copy">Your boards, bugs and Jobs are waiting for you.</p>
+                <ul class="auth-benefits">
+                    <li>Your boards and Jobs, as you left them</li>
+                    <li>Notifications for new comments and assignments</li>
+                    <li>Saved views for My tasks, Open bugs and Overdue</li>
+                </ul>
+            }
+        </aside>
+
+        <section class="auth-panel" aria-labelledby="auth-title">
+            @if (IsSignUp)
+            {
+                <h2 id="auth-title">Create your Buggy account</h2>
+                <p class="auth-subtitle">Start your 14-day free trial. No card required.</p>
+
+                <div class="auth-fields">
+                    <label for="signup-name">Full name</label>
+                    <input id="signup-name" type="text" autocomplete="name" />
+
+                    <label for="signup-email">Work email</label>
+                    <input id="signup-email" type="email" autocomplete="email" />
+
+                    <label for="signup-password">Password</label>
+                    <div class="auth-password-field">
+                        <input id="signup-password" type="password" autocomplete="new-password" />
+                        <button class="password-toggle" type="button" data-password-toggle="signup-password" aria-controls="signup-password" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+
+                    <button class="auth-submit" type="button" disabled>Create account</button>
+                    <p class="auth-form-note">Account creation isn’t connected yet.</p>
+                </div>
+
+                <p class="auth-alternate">Already have an account? <a href="/Signin">Sign in</a></p>
+                <p class="auth-demo"><a href="/app/">Try the demo</a> without an account</p>
+            }
+            else
+            {
+                <h2 id="auth-title">Sign in to Buggy</h2>
+                <p class="auth-subtitle">Use your work email.</p>
+
+                <div class="auth-fields">
+                    <label for="signin-email">Work email</label>
+                    <input id="signin-email" type="email" autocomplete="username" />
+
+                    <label for="signin-password">Password</label>
+                    <div class="auth-password-field">
+                        <input id="signin-password" type="password" autocomplete="current-password" />
+                        <button class="password-toggle" type="button" data-password-toggle="signin-password" aria-controls="signin-password" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+
+                    <div class="auth-options">
+                        <label class="remember-option" for="remember-me">
+                            <input id="remember-me" type="checkbox" />
+                            <span>Keep me signed in</span>
+                        </label>
+                        <button class="auth-text-button" type="button" disabled>Forgot password?</button>
+                    </div>
+
+                    <button class="auth-submit" type="button" disabled>Sign in</button>
+                    <p class="auth-form-note">Sign-in isn’t connected to an authentication service yet.</p>
+                </div>
+
+                <p class="auth-alternate">New to Buggy? <a href="/Signup">Start your 14-day free trial</a></p>
+                <p class="auth-demo"><a href="/app/">Try the demo</a> without an account</p>
+            }
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public bool IsSignUp { get; set; }
+}

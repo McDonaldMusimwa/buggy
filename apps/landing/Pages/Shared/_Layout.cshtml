@@ -2,7 +2,7 @@
     var pageTitle = ViewData["Title"] as string
         ?? "Buggy | Bug Tracking and Project Management for Developers";
     var pageDescription = ViewData["Description"] as string
-        ?? "Buggy helps developers and teams track bugs, organize jobs, and manage projects in one place.";
+        ?? "Buggy helps developers and teams track bugs, organize tasks, and manage projects in one place.";
     var forwardedProto = Context.Request.Headers["X-Forwarded-Proto"].ToString();
     var requestScheme = string.IsNullOrWhiteSpace(forwardedProto)
         ? Context.Request.Scheme
