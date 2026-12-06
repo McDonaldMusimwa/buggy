@@ -1,0 +1,212 @@
+@using Platform.Landing.Pages.Shared
+
+<div class="features-page">
+    <section class="features-hero" aria-labelledby="features-title">
+        <div class="features-container">
+            <p class="features-eyebrow">Features</p>
+            <h1 id="features-title">One board for ideas, tasks and bugs, so nobody has to ask what is going on.</h1>
+            <p class="features-intro">Plan the work, track every bug and show clients real progress.</p>
+            <div class="features-actions">
+                <ButtonView Href="/app/" Color="ButtonColor.Accent" Class="features-button">Start 14-day free trial</ButtonView>
+                <ButtonView Href="/app/" Color="ButtonColor.Accent" Class="features-button features-button-secondary">Try the demo</ButtonView>
+            </div>
+        </div>
+    </section>
+
+    <FeatureSection TitleId="boards-title"
+                    Eyebrow="Plan"
+                    Title="Task boards"
+                    Description="Drag cards from To-do to Done. Everyone sees the same board, so no one asks “where are we?”"
+                    ArtLabel="Task board with To-do, In progress, and Done columns">
+        <ArtContent>
+            <div class="mock-board">
+                @foreach (var column in BoardColumns)
+                {
+                    <div class="mock-column">
+                        <h3>@column.Title</h3>
+                        @foreach (var card in column.Articles)
+                        {
+                            <Article CssClass="feature-task-article">
+                                <span class="mock-tag @card.TagClass">@card.Tag</span>
+                                <strong>@card.Title</strong>
+                            </Article>
+                        }
+                    </div>
+                }
+            </div>
+        </ArtContent>
+    </FeatureSection>
+
+    <FeatureSection TitleId="client-view-title"
+                    Eyebrow="Clients"
+                    Title="Client View"
+                    Description="Share a read-only link for each Job. Clients see status without logging in or seeing internal bugs."
+                    ArtLabel="Client view showing project progress and shared tasks"
+                    ArtFirst="true"
+                    InBand="true"
+                    CallToActionText="Start 14-day free trial"
+                    CallToActionHref="/app/"
+                    CallToActionClass="features-button features-button-lime">
+        <ArtContent>
+            <div class="client-window">
+                <div class="mock-address"><span></span><span></span><span></span><span>buggy.app/c/checkout-redesign</span></div>
+                <h3>Checkout redesign</h3>
+                <p class="client-meta">Shared by Thandi · Updated today</p>
+                <div class="progress-track"><span></span></div>
+                <p class="progress-label">65% complete</p>
+                <div class="client-task"><span>Design approved</span><strong>✓ Done</strong></div>
+                <div class="client-task"><span>Build</span><strong>In progress</strong></div>
+                <div class="client-task"><span>Testing</span><strong>Not started</strong></div>
+                <p class="client-note">Internal bugs and notes stay hidden.</p>
+            </div>
+        </ArtContent>
+    </FeatureSection>
+
+    <FeatureSection TitleId="bugs-title"
+                    Eyebrow="Fix"
+                    Title="Detailed bug reports"
+                    Description="Steps to reproduce, expected vs actual, severity, environment and screenshots. No more “it doesn’t work” bugs."
+                    ArtLabel="Bug report with reproduction steps, expected behavior, and device details">
+        <ArtContent>
+            <div class="mock-panel bug-report">
+                <div class="report-tags"><span class="mock-tag tag-bug">Bug</span><span class="mock-tag tag-major">Major</span></div>
+                <h3>Payment page crashes on Android</h3>
+                <div class="report-row"><span>Steps to reproduce</span><strong>1. Add an item 2. Open payment</strong></div>
+                <div class="report-row"><span>Expected</span><strong>Payment form loads</strong></div>
+                <div class="report-row"><span>Actual</span><strong>The app closes</strong></div>
+                <div class="report-row"><span>Environment</span><strong>Android 14, Pixel 7</strong></div>
+                <span class="file-chip">screenshot.png</span>
+            </div>
+        </ArtContent>
+    </FeatureSection>
+
+    <FeatureSection TitleId="jobs-title"
+                    Eyebrow="Manage"
+                    Title="All your Jobs in one place"
+                    Description="Run 10 client Jobs at once. Managers see everything, members see only their Job."
+                    ArtLabel="Manager view listing jobs and open task counts"
+                    ArtFirst="true"
+                    AdditionalRowClass="feature-row-art-first">
+        <ArtContent>
+            <div class="mock-panel jobs-panel">
+                <p class="jobs-caption">Viewing as Manager</p>
+                <div class="job-row job-row-selected"><span>All Jobs</span><strong>10</strong></div>
+                <div class="job-row"><span>Checkout redesign</span><strong>6 open</strong></div>
+                <div class="job-row"><span>Mobile app</span><strong>4 open</strong></div>
+                <div class="job-row"><span>Client portal</span><strong>7 open</strong></div>
+                <div class="job-row"><span>Website refresh</span><strong>3 open</strong></div>
+            </div>
+        </ArtContent>
+    </FeatureSection>
+
+    <FeatureSection TitleId="search-title"
+                    Eyebrow="Search"
+                    Title="Find anything in 2 seconds"
+                    Description="Filter by assignee, priority, label. Saved views for “My tasks”, “Open bugs” and “Overdue”."
+                    ArtLabel="Saved task views with assignee and priority filters">
+        <ArtContent>
+            <div class="mock-panel search-panel">
+                <div class="view-tabs"><strong>Open bugs</strong><span>My tasks</span><span>Overdue</span></div>
+                <div class="filter-chips"><span>Assignee: Sipho</span><span>Priority: High</span></div>
+                <div class="search-row"><i class="priority-dot dot-orange"></i><span>Cart total wrong with coupons</span><strong>04 Feb</strong></div>
+                <div class="search-row"><i class="priority-dot dot-orange"></i><span>Payment page crashes</span><strong>01 Feb</strong></div>
+                <div class="search-row"><i class="priority-dot dot-yellow"></i><span>Slow query on reports</span><strong>12 Feb</strong></div>
+            </div>
+        </ArtContent>
+    </FeatureSection>
+
+    <FeatureSection TitleId="alerts-title"
+                    Eyebrow="Alerts"
+                    Title="Never miss a due date"
+                    Description="Get notified when you’re assigned, mentioned, or a Job is about to slip."
+                    ArtLabel="Activity feed with comments, assignments, and upcoming due dates"
+                    ArtFirst="true"
+                    AdditionalRowClass="feature-row-art-first">
+        <ArtContent>
+            <div class="mock-panel alerts-panel">
+                <div class="alert-row"><i></i><span>Isaac commented on “Login fails on Safari”</span></div>
+                <div class="alert-row"><i></i><span>You were assigned “Add authentication”</span></div>
+                <div class="alert-row"><i></i><span>“Checkout redesign” is due tomorrow</span></div>
+                <div class="alert-row"><i></i><span>Nokubonga moved “Wireframe” to Done</span></div>
+            </div>
+        </ArtContent>
+    </FeatureSection>
+
+    <FeatureSection TitleId="roles-title"
+                    Eyebrow="Control"
+                    Title="Roles &amp; billing built in"
+                    Description="Owners, managers, members. Only the owner sees billing. No awkward “who pays?” chats."
+                    ArtLabel="Role permissions matrix for owners, managers, and members"
+                    AdditionalRowClass="feature-last-row">
+        <ArtContent>
+            <div class="mock-panel permissions-panel">
+                <table>
+                    <thead>
+                        <tr><th></th><th>Boards</th><th>All Jobs</th><th>Billing</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Owner</th><td>✓</td><td>✓</td><td>✓</td></tr>
+                        <tr><th scope="row">Manager</th><td>✓</td><td>✓</td><td>–</td></tr>
+                        <tr><th scope="row">Member</th><td>✓</td><td>–</td><td>–</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </ArtContent>
+    </FeatureSection>
+
+    <section class="features-pricing" aria-labelledby="features-pricing-title">
+        <div class="features-container">
+            <h2 id="features-pricing-title">Simple pricing. Start free for 14 days.</h2>
+            <p class="pricing-intro">Get full Pro access during your trial. No card needed.</p>
+            <div class="features-plan-grid">
+                @foreach (var plan in Plans)
+                {
+                    <Article CssClass="features-plan">
+                        <h3>@plan.Name</h3>
+                        <p class="features-price">@plan.RandPrice <span>/ @plan.PoundPrice</span> <small>/ month</small></p>
+                        <ul>
+                            @foreach (var feature in plan.Features)
+                            {
+                                <li>@feature</li>
+                            }
+                        </ul>
+                    </Article>
+                }
+            </div>
+            <ButtonView Href="/app/" Color="ButtonColor.Accent" Class="features-button">Start 14-day free trial</ButtonView>
+        </div>
+    </section>
+</div>
+
+@code {
+    private static readonly MockColumn[] BoardColumns =
+    {
+        new("To-do", new[]
+        {
+            new MockArticle("Bug", "tag-bug", "Login fails on Safari"),
+            new MockArticle("Task", "tag-task", "Write release notes")
+        }),
+        new("In progress", new[]
+        {
+            new MockArticle("Task", "tag-task", "Checkout redesign")
+        }),
+        new("Done", new[]
+        {
+            new MockArticle("Task", "tag-task", "Create wireframe"),
+            new MockArticle("Bug", "tag-bug", "Fix duplicate emails")
+        })
+    };
+
+    private static readonly Plan[] Plans =
+    {
+        new("Starter", "R199", "£9", new[] { "1 organisation, 3 jobs", "5 users, unlimited tasks" }),
+        new("Pro", "R499", "£19", new[] { "Unlimited jobs, 15 users", "Client view, email notifications" }),
+        new("Agency", "R999", "£39", new[] { "Unlimited users, time tracking", "Client portal, priority support" })
+    };
+
+    private sealed record MockArticle(string Tag, string TagClass, string Title);
+
+    private sealed record MockColumn(string Title, MockArticle[] Articles);
+
+    private sealed record Plan(string Name, string RandPrice, string PoundPrice, string[] Features);
+}

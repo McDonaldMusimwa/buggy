@@ -411,6 +411,12 @@
     margin: 0;
 }
 
+.pricing-heading .trial-note {
+    line-height: 1.55;
+    margin: 14px auto 0;
+    max-width: 720px;
+}
+
 .pricing-section {
     background: #f5f6f2;
     padding: 24px 32px 72px;
@@ -434,7 +440,7 @@
 }
 
 .plan-copy {
-    min-height: 202px;
+    min-height: 300px;
     padding: 22px 24px 20px;
 }
 
@@ -459,11 +465,35 @@
     font-weight: 400;
 }
 
-.plan-description {
+.plan-period {
     color: #57625a;
-    line-height: 1.5;
-    margin: 0 0 14px;
-    min-height: 48px;
+    font-size: 0.9rem;
+    margin: -8px 0 16px;
+}
+
+.plan-features {
+    color: #57625a;
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.plan-features li {
+    padding-left: 1.15rem;
+    position: relative;
+}
+
+.plan-features li::before {
+    background: #0b7a35;
+    border-radius: 50%;
+    content: "";
+    height: 0.45rem;
+    left: 0;
+    position: absolute;
+    top: 0.55rem;
+    width: 0.45rem;
 }
 
 .plan-link {
