@@ -1,0 +1,8 @@
+﻿@page
+@model Platform.Landing.Pages.SignupModel
+@{
+    ViewData["Title"] = "Create your Buggy account";
+    ViewData["Description"] = "Start your 14-day Buggy Pro trial. No card required.";
+}
+
+<component type="typeof(Platform.Landing.Pages.AuthPage)" render-mode="Static" param-IsSignUp="@(true)" />

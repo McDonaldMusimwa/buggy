@@ -1,8 +1,8 @@
 ﻿@{
     var pageTitle = ViewData["Title"] as string
-        ?? "Bugiz | Bug Tracking and Project Management for Developers";
+        ?? "Buggy | Bug Tracking and Project Management for Developers";
     var pageDescription = ViewData["Description"] as string
-        ?? "Bugiz helps developers and teams track bugs, organize tasks, and manage projects in one place.";
+        ?? "Buggy helps developers and teams track bugs, organize tasks, and manage projects in one place.";
     var forwardedProto = Context.Request.Headers["X-Forwarded-Proto"].ToString();
     var requestScheme = string.IsNullOrWhiteSpace(forwardedProto)
         ? Context.Request.Scheme
@@ -18,7 +18,7 @@
     <meta name="description" content="@pageDescription" />
     <link rel="canonical" href="@canonicalUrl" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Bugiz" />
+    <meta property="og:site_name" content="Buggy" />
     <meta property="og:title" content="@pageTitle" />
     <meta property="og:description" content="@pageDescription" />
     <meta property="og:url" content="@canonicalUrl" />

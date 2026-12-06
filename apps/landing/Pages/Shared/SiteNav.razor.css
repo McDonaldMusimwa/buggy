@@ -11,7 +11,7 @@
     justify-content: space-between;
     margin: 0 auto;
     max-width: 1540px;
-    min-height: 94px;
+    min-height: 60px;
     padding: 0 32px;
     position: relative;
 }
@@ -21,9 +21,9 @@
     color: #f5f8f5;
     display: inline-flex;
     flex-shrink: 0;
-    font-size: 1.9rem;
+    font-size: 1.5rem;
     font-weight: 750;
-    gap: 12px;
+    gap: 8px;
     letter-spacing: -0.04em;
     text-decoration: none;
 }
@@ -33,9 +33,13 @@
 }
 
 .brand-mark {
+    background: #c2f455;
+    border-radius: 4px;
+    box-sizing: border-box;
     fill: none;
     height: 30px;
-    stroke: #c2f455;
+    padding: 5px;
+    stroke: #07120a;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 2.2;
