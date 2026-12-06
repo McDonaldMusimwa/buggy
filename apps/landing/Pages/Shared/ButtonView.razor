@@ -35,7 +35,12 @@ else
     [Parameter]
     public bool Disabled { get; set; }
 
-    private string ButtonClass => Color == ButtonColor.Accent
+    [Parameter]
+    public string? Class { get; set; }
+
+    private string ButtonClass => $"{BaseButtonClass}{(string.IsNullOrWhiteSpace(Class) ? string.Empty : $" {Class}")}";
+
+    private string BaseButtonClass => Color == ButtonColor.Accent
         ? "btn btn-accent"
         : $"btn btn-{Color.ToString().ToLowerInvariant()}";
 }
