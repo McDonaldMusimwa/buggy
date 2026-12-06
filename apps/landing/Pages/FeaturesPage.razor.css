@@ -570,6 +570,147 @@
     margin-top: 3px;
 }
 
+.features-page ::deep .mock-column article,
+.features-page ::deep .features-plan {
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.features-page ::deep .mock-column article,
+.features-page ::deep .features-plan {
+    position: relative;
+    transform-origin: center;
+    z-index: 0;
+}
+
+.features-page ::deep .client-task,
+.features-page ::deep .report-row,
+.features-page ::deep .job-row,
+.features-page ::deep .search-row,
+.features-page ::deep .alert-row,
+.features-page ::deep .view-tabs span,
+.features-page ::deep .filter-chips span,
+.features-page ::deep .file-chip,
+.features-page ::deep .permissions-panel tbody tr {
+    transition: background-color 220ms ease, border-color 220ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease;
+}
+
+.features-page ::deep .client-task,
+.features-page ::deep .report-row,
+.features-page ::deep .job-row,
+.features-page ::deep .search-row,
+.features-page ::deep .alert-row,
+.features-page ::deep .view-tabs span,
+.features-page ::deep .filter-chips span,
+.features-page ::deep .file-chip {
+    position: relative;
+    transform-origin: center;
+    z-index: 0;
+}
+
+.features-page ::deep .mock-tag,
+.features-page ::deep .priority-dot,
+.features-page ::deep .alert-row i {
+    transition: transform 220ms ease;
+}
+
+@media (hover: hover) {
+    .features-page ::deep .mock-column article:hover,
+    .features-page ::deep .features-plan:hover {
+        border-color: #16833e;
+        box-shadow: 0 14px 28px rgb(22 35 25 / 18%);
+        transform: scale(1.04);
+        z-index: 2;
+    }
+
+    .features-page ::deep .mock-column article:hover .mock-tag {
+        transform: scale(1.04);
+    }
+
+    .features-page ::deep .client-task:hover,
+    .features-page ::deep .report-row:hover,
+    .features-page ::deep .job-row:not(.job-row-selected):hover,
+    .features-page ::deep .search-row:hover,
+    .features-page ::deep .alert-row:hover {
+        background-color: #f5f6f2;
+        box-shadow: 0 5px 12px rgb(22 35 25 / 10%);
+        transform: scale(1.015);
+        z-index: 1;
+    }
+
+    .features-page ::deep .job-row-selected:hover {
+        background-color: #e3ecd8;
+        box-shadow: 0 5px 12px rgb(22 35 25 / 10%);
+        transform: scale(1.015);
+        z-index: 1;
+    }
+
+    .features-page ::deep .view-tabs span:hover {
+        background-color: #e2f2a9;
+        border-color: #c2df7a;
+        color: #34440d;
+        box-shadow: 0 5px 12px rgb(22 35 25 / 10%);
+        transform: scale(1.05);
+        z-index: 1;
+    }
+
+    .features-page ::deep .filter-chips span:hover,
+    .features-page ::deep .file-chip:hover {
+        background-color: #e2f2a9;
+        box-shadow: 0 5px 12px rgb(22 35 25 / 10%);
+        transform: scale(1.04);
+        z-index: 1;
+    }
+
+    .features-page ::deep .search-row:hover .priority-dot,
+    .features-page ::deep .alert-row:hover i {
+        transform: scale(1.35);
+    }
+
+    .features-page ::deep .permissions-panel tbody tr:hover {
+        background-color: #f5f6f2;
+        box-shadow: 0 5px 12px rgb(22 35 25 / 10%);
+        transform: scale(1.015);
+        transform-origin: center;
+        z-index: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .features-page ::deep .mock-column article,
+    .features-page ::deep .features-plan,
+    .features-page ::deep .client-task,
+    .features-page ::deep .report-row,
+    .features-page ::deep .job-row,
+    .features-page ::deep .search-row,
+    .features-page ::deep .alert-row,
+    .features-page ::deep .view-tabs span,
+    .features-page ::deep .filter-chips span,
+    .features-page ::deep .file-chip,
+    .features-page ::deep .permissions-panel tbody tr,
+    .features-page ::deep .mock-tag,
+    .features-page ::deep .priority-dot,
+    .features-page ::deep .alert-row i {
+        transition: none;
+    }
+
+    .features-page ::deep .mock-column article:hover,
+    .features-page ::deep .features-plan:hover,
+    .features-page ::deep .client-task:hover,
+    .features-page ::deep .report-row:hover,
+    .features-page ::deep .job-row:hover,
+    .features-page ::deep .search-row:hover,
+    .features-page ::deep .alert-row:hover,
+    .features-page ::deep .view-tabs span:hover,
+    .features-page ::deep .filter-chips span:hover,
+    .features-page ::deep .file-chip:hover,
+    .features-page ::deep .permissions-panel tbody tr:hover,
+    .features-page ::deep .mock-column article:hover .mock-tag,
+    .features-page ::deep .search-row:hover .priority-dot,
+    .features-page ::deep .alert-row:hover i {
+        transform: none;
+    }
+}
+
 @media (max-width: 760px) {
     .features-hero {
         padding: 42px 0 34px;
