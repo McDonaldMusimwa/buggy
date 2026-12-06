@@ -14,9 +14,9 @@
                     <span class="hero-highlight">All in one place</span>
                 </h1>
                 <p class="hero-description">
-                    Efficiently manage projects, teams, bugs, and tasks. Track owners, priorities, and progress across a single project board.
+                    Buggy keeps bugs, jobs, teams, and tasks moving on one project board.
                 </p>
-                <a class="demo-button" href="/app/">Free Demo App</a>
+                <a class="demo-button" href="/app/">Start your 14-day free trial</a>
 
                 <ul class="tech-stack" aria-label="Built with">
                     <li><span class="tech-icon dotnet">.NET</span><strong>MVC</strong></li>
@@ -26,50 +26,10 @@
                 </ul>
             </div>
 
-            @code {
-                private static readonly string ProductStructuredData = JsonSerializer.Serialize(
-                    new Dictionary<string, object>
-                    {
-                        ["@context"] = "https://schema.org",
-                        ["@type"] = "SoftwareApplication",
-                        ["name"] = "Bugiz",
-                        ["applicationCategory"] = "BusinessApplication",
-                        ["operatingSystem"] = "Web",
-                        ["description"] = "Bug tracking and project management for developers and teams.",
-                        ["offers"] = new[]
-                        {
-                            new Dictionary<string, string>
-                            {
-                                ["@type"] = "Offer",
-                                ["name"] = "Individual hobbyists",
-                                ["price"] = "0",
-                                ["priceCurrency"] = "USD",
-                                ["description"] = "Free plan for personal hobby projects."
-                            },
-                            new Dictionary<string, string>
-                            {
-                                ["@type"] = "Offer",
-                                ["name"] = "Group of open source developers",
-                                ["price"] = "0",
-                                ["priceCurrency"] = "USD",
-                                ["description"] = "Free plan for hobby and open source projects."
-                            },
-                            new Dictionary<string, string>
-                            {
-                                ["@type"] = "Offer",
-                                ["name"] = "Corporate",
-                                ["price"] = "12",
-                                ["priceCurrency"] = "USD",
-                                ["description"] = "Corporate plan priced per member per month."
-                            }
-                        }
-                    });
-            }
-
-            <div class="hero-visual" role="img" aria-label="Bugiz project board with task columns and reminders">
+            <div class="hero-visual" role="img" aria-label="Buggy project board with task columns and reminders">
                 <div class="board-window">
                     <aside class="board-sidebar">
-                        <strong class="board-brand">bugiz</strong>
+                        <strong class="board-brand">buggy</strong>
                         <span>Overview</span>
                         <span class="selected">Projects</span>
                         <span>Reports</span>
@@ -127,16 +87,17 @@
     <section class="why-section">
         <div class="why-inner">
             <div class="why-heading">
-                <p class="eyebrow">Why choose Bugiz</p>
+                <p class="eyebrow">Why choose Buggy</p>
                 <h2>Built from the ground up with the developer experience in mind</h2>
             </div>
             <div class="why-description">
                 <span class="arrow" aria-hidden="true"></span>
-                <p>Bugiz, a bug tracker and project management tool, is designed to streamline the allocation and distribution of tasks.</p>
+                <p>Buggy brings bug tracking, job planning, and team collaboration together in one place.</p>
             </div>
             <div class="pricing-heading">
-                <h2>Pricing plans</h2>
-                <p>Sample pricing for this demo.</p>
+                <h2>Simple pricing</h2>
+                <p>Start with 14 days of full Pro access. No card required.</p>
+                <p class="trial-note">On day 12, we will email a reminder. After 14 days, your account becomes read-only, but your jobs stay available. Subscribe to restore editing instantly.</p>
             </div>
         </div>
     </section>
@@ -145,10 +106,16 @@
         <div class="pricing-grid">
             <article class="plan-card">
                 <div class="plan-copy">
-                    <h3>Individual hobbyists</h3>
-                    <p class="plan-price">Free</p>
-                    <p class="plan-description">If you are an individual seeking to manage personal hobby projects.</p>
-                    <a class="plan-link" href="/app/">Get started</a>
+                    <h3>Starter</h3>
+                    <p class="plan-price">R199 <span>/ £9</span></p>
+                    <p class="plan-period">per month</p>
+                    <ul class="plan-features">
+                        <li>1 organisation</li>
+                        <li>3 jobs</li>
+                        <li>5 users</li>
+                        <li>Unlimited tasks</li>
+                    </ul>
+                    <a class="plan-link" href="/app/">Start free trial</a>
                 </div>
                 <div class="plan-art hobby-art" aria-hidden="true">
                     <svg viewBox="0 0 400 240">
@@ -165,10 +132,16 @@
 
             <article class="plan-card">
                 <div class="plan-copy">
-                    <h3>Group of open source developers</h3>
-                    <p class="plan-price">Free</p>
-                    <p class="plan-description">A group of developers working on hobby projects or open source.</p>
-                    <a class="plan-link" href="/app/">Start a team</a>
+                    <h3>Pro</h3>
+                    <p class="plan-price">R499 <span>/ £19</span></p>
+                    <p class="plan-period">per month</p>
+                    <ul class="plan-features">
+                        <li>Unlimited jobs</li>
+                        <li>15 users</li>
+                        <li>Client view</li>
+                        <li>Email notifications</li>
+                    </ul>
+                    <a class="plan-link" href="/app/">Start free trial</a>
                 </div>
                 <div class="plan-art team-art" aria-hidden="true">
                     <svg viewBox="0 0 400 240">
@@ -186,10 +159,16 @@
 
             <article class="plan-card">
                 <div class="plan-copy">
-                    <h3>Corporate</h3>
-                    <p class="plan-price">$12 <span>/ member / month</span></p>
-                    <p class="plan-description">For companies tracking work across many teams.</p>
-                    <a class="plan-link" href="/About">Talk to us</a>
+                    <h3>Agency</h3>
+                    <p class="plan-price">R999 <span>/ £39</span></p>
+                    <p class="plan-period">per month</p>
+                    <ul class="plan-features">
+                        <li>Unlimited users</li>
+                        <li>Time tracking</li>
+                        <li>Client portal</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a class="plan-link" href="/app/">Start free trial</a>
                 </div>
                 <div class="plan-art corporate-art" aria-hidden="true">
                     <svg viewBox="0 0 400 240">
@@ -205,8 +184,72 @@
         </div>
 
         <div class="closing-cta">
-            <h2>Ready to see it in action?</h2>
-            <a class="demo-button" href="/app/">Free Demo App</a>
+            <h2>Start your 14-day Pro trial</h2>
+            <a class="demo-button" href="/app/">Start free trial</a>
         </div>
     </section>
 </div>
+
+@code {
+    private static readonly string ProductStructuredData = JsonSerializer.Serialize(
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "SoftwareApplication",
+            ["name"] = "Buggy",
+            ["applicationCategory"] = "BusinessApplication",
+            ["operatingSystem"] = "Web",
+            ["description"] = "Bug tracking and project management with a 14-day Pro trial and no card required.",
+            ["offers"] = new[]
+            {
+                new Dictionary<string, string>
+                {
+                    ["@type"] = "Offer",
+                    ["name"] = "Starter - South Africa",
+                    ["price"] = "199",
+                    ["priceCurrency"] = "ZAR",
+                    ["description"] = "One organisation, 3 jobs, 5 users, and unlimited tasks per month."
+                },
+                new Dictionary<string, string>
+                {
+                    ["@type"] = "Offer",
+                    ["name"] = "Starter - United Kingdom",
+                    ["price"] = "9",
+                    ["priceCurrency"] = "GBP",
+                    ["description"] = "One organisation, 3 jobs, 5 users, and unlimited tasks per month."
+                },
+                new Dictionary<string, string>
+                {
+                    ["@type"] = "Offer",
+                    ["name"] = "Pro - South Africa",
+                    ["price"] = "499",
+                    ["priceCurrency"] = "ZAR",
+                    ["description"] = "Unlimited jobs, 15 users, client view, and email notifications per month."
+                },
+                new Dictionary<string, string>
+                {
+                    ["@type"] = "Offer",
+                    ["name"] = "Pro - United Kingdom",
+                    ["price"] = "19",
+                    ["priceCurrency"] = "GBP",
+                    ["description"] = "Unlimited jobs, 15 users, client view, and email notifications per month."
+                },
+                new Dictionary<string, string>
+                {
+                    ["@type"] = "Offer",
+                    ["name"] = "Agency - South Africa",
+                    ["price"] = "999",
+                    ["priceCurrency"] = "ZAR",
+                    ["description"] = "Unlimited users, time tracking, client portal, and priority support per month."
+                },
+                new Dictionary<string, string>
+                {
+                    ["@type"] = "Offer",
+                    ["name"] = "Agency - United Kingdom",
+                    ["price"] = "39",
+                    ["priceCurrency"] = "GBP",
+                    ["description"] = "Unlimited users, time tracking, client portal, and priority support per month."
+                }
+            }
+        });
+}
