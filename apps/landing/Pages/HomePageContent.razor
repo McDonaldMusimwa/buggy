@@ -26,46 +26,6 @@
                 </ul>
             </div>
 
-            @code {
-                private static readonly string ProductStructuredData = JsonSerializer.Serialize(
-                    new Dictionary<string, object>
-                    {
-                        ["@context"] = "https://schema.org",
-                        ["@type"] = "SoftwareApplication",
-                        ["name"] = "Buggy",
-                        ["applicationCategory"] = "BusinessApplication",
-                        ["operatingSystem"] = "Web",
-                        ["description"] = "Bug tracking and project management for developers and teams.",
-                        ["offers"] = new[]
-                        {
-                            new Dictionary<string, string>
-                            {
-                                ["@type"] = "Offer",
-                                ["name"] = "Individual hobbyists",
-                                ["price"] = "0",
-                                ["priceCurrency"] = "USD",
-                                ["description"] = "Free plan for personal hobby projects."
-                            },
-                            new Dictionary<string, string>
-                            {
-                                ["@type"] = "Offer",
-                                ["name"] = "Group of open source developers",
-                                ["price"] = "0",
-                                ["priceCurrency"] = "USD",
-                                ["description"] = "Free plan for hobby and open source projects."
-                            },
-                            new Dictionary<string, string>
-                            {
-                                ["@type"] = "Offer",
-                                ["name"] = "Corporate",
-                                ["price"] = "12",
-                                ["priceCurrency"] = "USD",
-                                ["description"] = "Corporate plan priced per member per month."
-                            }
-                        }
-                    });
-            }
-
             <div class="hero-visual" role="img" aria-label="Buggy project board with task columns and reminders">
                 <div class="board-window">
                     <aside class="board-sidebar">
