@@ -33,6 +33,9 @@ by their Compose service names on Docker's internal networks.
 The services share one browser origin, so the SPA can call `/api` without
 configuring a separate local API hostname or CORS policy.
 
+There is currently no interactive demo route. Links back to `/` open the public
+landing page; `/app/` is the sign-in screen and `/app/signup` is the sign-up screen.
+
 ## Compose configuration
 
 [`docker-compose.yml`](../docker-compose.yml) describes how to build, connect, and
