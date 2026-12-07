@@ -1,6 +1,71 @@
-@Platform.Api_HostAddress = http://localhost:5138
+@baseUrl = http://localhost:5138
+@missingId = 00000000-0000-0000-0000-000000000001
+@userId = {{createUser.response.body.$.id}}
+@organisationId = {{createOrganisation.response.body.$.id}}
 
-GET {{Platform.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Create a user
+# @name createUser
+POST {{baseUrl}}/api/users
+Content-Type: application/json
 
-###
+{
+  "firstName": "Avery",
+  "lastName": "Morgan",
+  "email": "avery.morgan@example.test",
+  "password": "correct-horse-battery",
+  "isOwner": true
+}
+
+### List users
+GET {{baseUrl}}/api/users
+
+### Get a user
+GET {{baseUrl}}/api/users/{{userId}}
+
+### Get a missing user
+GET {{baseUrl}}/api/users/{{missingId}}
+
+### Update a user
+PUT {{baseUrl}}/api/users/{{userId}}
+Content-Type: application/json
+
+{
+  "firstName": "Avery",
+  "lastName": "Morgan",
+  "email": "avery.morgan@example.test",
+  "isOwner": true
+}
+
+### Create an organisation
+# @name createOrganisation
+POST {{baseUrl}}/api/organisations
+Content-Type: application/json
+
+{
+  "name": "Example Studio",
+  "ownerId": "{{userId}}"
+}
+
+### List organisations
+GET {{baseUrl}}/api/organisations
+
+### Get an organisation
+GET {{baseUrl}}/api/organisations/{{organisationId}}
+
+### Get a missing organisation
+GET {{baseUrl}}/api/organisations/{{missingId}}
+
+### Update an organisation
+PUT {{baseUrl}}/api/organisations/{{organisationId}}
+Content-Type: application/json
+
+{
+  "name": "Example Studio Updated",
+  "ownerId": "{{userId}}"
+}
+
+### Delete an organisation
+DELETE {{baseUrl}}/api/organisations/{{organisationId}}
+
+### Delete a user with no owned organisations
+DELETE {{baseUrl}}/api/users/{{userId}}
