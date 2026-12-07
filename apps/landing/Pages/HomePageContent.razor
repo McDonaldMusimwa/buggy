@@ -26,60 +26,99 @@
                 </ul>
             </div>
 
-            <div class="hero-visual" role="img" aria-label="Buggy project board with task columns and reminders">
-                <div class="board-window">
+            <div class="hero-visual">
+                <div class="board-window" data-demo-app role="region" aria-label="Interactive Buggy app preview">
                     <aside class="board-sidebar">
-                        <strong class="board-brand">buggy</strong>
-                        <span>Overview</span>
-                        <span class="selected">Projects</span>
-                        <span>Reports</span>
-                        <span>Reminders</span>
-                        <span>Settings</span>
+                        <button class="board-brand" type="button" data-demo-home aria-label="Go to Buggy overview">buggy</button>
+                        <nav class="board-navigation" aria-label="Preview navigation">
+                            <button type="button" data-demo-view="overview">Overview</button>
+                            <button type="button" class="selected" data-demo-view="projects" aria-current="page">Projects</button>
+                            <button type="button" data-demo-view="reports">Reports</button>
+                            <button type="button" data-demo-view="reminders">Reminders</button>
+                            <button type="button" data-demo-view="settings">Settings</button>
+                        </nav>
                     </aside>
                     <div class="board-content">
-                        <div class="board-heading"><strong>dev.io</strong></div>
-                        <div class="board-columns">
-                            <section class="board-column">
-                                <h2>TO-DO <span>2</span></h2>
-                                <article class="task-card bug-card">
-                                    <span class="task-tag bug">Bug</span><span class="task-tag high">High</span>
-                                    <h3>Login fails on Safari</h3><small>Isaac</small>
-                                </article>
-                                <article class="task-card">
-                                    <span class="task-tag task">Task</span><span class="task-tag medium">Medium</span>
-                                    <h3>Write release notes</h3><small>Nokubonga</small>
-                                </article>
-                            </section>
-                            <section class="board-column progress-column">
-                                <h2>IN PROGRESS <span>2</span></h2>
-                                <article class="task-card">
-                                    <span class="task-tag task">Task</span><span class="task-tag medium">Medium</span>
-                                    <h3>Invite teammates flow</h3><small>McDonald</small>
-                                </article>
-                                <article class="task-card bug-card">
-                                    <span class="task-tag bug">Bug</span><span class="task-tag high">High</span>
-                                    <h3>Slow query on reports</h3><small>Isaac</small>
-                                </article>
-                            </section>
-                            <section class="board-column review-column">
-                                <h2>IN REVIEW <span>1</span></h2>
-                                <article class="task-card">
-                                    <span class="task-tag task">Task</span><span class="task-tag low">Low</span>
-                                    <h3>Dark mode settings</h3><small>Nokubonga</small>
-                                </article>
-                            </section>
-                            <section class="board-column done-column">
-                                <h2>DONE <span>1</span></h2>
-                                <article class="task-card bug-card">
-                                    <span class="task-tag bug">Bug</span><span class="task-tag low">Low</span>
-                                    <h3>Fix duplicate emails</h3><small>McDonald</small>
-                                </article>
-                            </section>
-                        </div>
+                        <section class="board-panel" data-demo-panel="projects">
+                            <div class="board-heading"><strong>dev.io</strong></div>
+                            <div class="board-columns">
+                                <section class="board-column">
+                                    <h2>TO-DO <span>2</span></h2>
+                                    <button class="task-card bug-card" type="button" data-demo-detail="Login fails on Safari" data-demo-description="A Safari login bug assigned to Isaac. Priority: High. Status: To-do.">
+                                        <span class="task-tag bug">Bug</span><span class="task-tag high">High</span>
+                                        <strong>Login fails on Safari</strong><small>Isaac</small>
+                                    </button>
+                                    <button class="task-card" type="button" data-demo-detail="Write release notes" data-demo-description="Prepare the release notes for the next dev.io update. Assigned to Nokubonga.">
+                                        <span class="task-tag task">Task</span><span class="task-tag medium">Medium</span>
+                                        <strong>Write release notes</strong><small>Nokubonga</small>
+                                    </button>
+                                </section>
+                                <section class="board-column progress-column">
+                                    <h2>IN PROGRESS <span>2</span></h2>
+                                    <button class="task-card" type="button" data-demo-detail="Invite teammates flow" data-demo-description="Build a smoother invitation flow for project teammates. Assigned to McDonald.">
+                                        <span class="task-tag task">Task</span><span class="task-tag medium">Medium</span>
+                                        <strong>Invite teammates flow</strong><small>McDonald</small>
+                                    </button>
+                                    <button class="task-card bug-card" type="button" data-demo-detail="Slow query on reports" data-demo-description="Investigate a slow report query. Assigned to Isaac. Priority: High.">
+                                        <span class="task-tag bug">Bug</span><span class="task-tag high">High</span>
+                                        <strong>Slow query on reports</strong><small>Isaac</small>
+                                    </button>
+                                </section>
+                                <section class="board-column review-column">
+                                    <h2>IN REVIEW <span>1</span></h2>
+                                    <button class="task-card" type="button" data-demo-detail="Dark mode settings" data-demo-description="Review the new dark mode settings. Assigned to Nokubonga.">
+                                        <span class="task-tag task">Task</span><span class="task-tag low">Low</span>
+                                        <strong>Dark mode settings</strong><small>Nokubonga</small>
+                                    </button>
+                                </section>
+                                <section class="board-column done-column">
+                                    <h2>DONE <span>1</span></h2>
+                                    <button class="task-card bug-card" type="button" data-demo-detail="Fix duplicate emails" data-demo-description="Resolve duplicate emails in notifications. Assigned to McDonald. Status: Done.">
+                                        <span class="task-tag bug">Bug</span><span class="task-tag low">Low</span>
+                                        <strong>Fix duplicate emails</strong><small>McDonald</small>
+                                    </button>
+                                </section>
+                            </div>
+                        </section>
+                        <section class="board-panel" data-demo-panel="overview" hidden>
+                            <div class="board-heading"><strong>Overview</strong></div>
+                            <div class="preview-list">
+                                <button type="button" class="preview-item" data-demo-view="projects"><strong>dev.io</strong><span>7 tasks · 2 in progress</span></button>
+                                <button type="button" class="preview-item" data-demo-detail="Your tasks today" data-demo-description="Create wireframe, review the dev.io release notes, and check in on the team."><strong>Today's tasks</strong><span>3 tasks due today</span></button>
+                                <button type="button" class="preview-item" data-demo-view="reminders"><strong>Upcoming reminder</strong><span>Create wireframe · due 4 pm</span></button>
+                            </div>
+                        </section>
+                        <section class="board-panel" data-demo-panel="reports" hidden>
+                            <div class="board-heading"><strong>Reports</strong></div>
+                            <div class="preview-list">
+                                <button type="button" class="preview-item" data-demo-detail="Task progress" data-demo-description="Four tasks are open, one is in review, and one was completed this week."><strong>Task progress</strong><span>6 tasks tracked this week</span></button>
+                                <button type="button" class="preview-item" data-demo-detail="Team activity" data-demo-description="Isaac, Nokubonga, and McDonald have all contributed to dev.io this week."><strong>Team activity</strong><span>3 teammates active</span></button>
+                                <button type="button" class="preview-item" data-demo-detail="Bug overview" data-demo-description="Two bugs are open in dev.io. One high-priority issue is currently in progress."><strong>Bug overview</strong><span>2 open bugs · 1 high priority</span></button>
+                            </div>
+                        </section>
+                        <section class="board-panel" data-demo-panel="reminders" hidden>
+                            <div class="board-heading"><strong>Reminders</strong></div>
+                            <div class="preview-list">
+                                <button type="button" class="preview-item" data-demo-detail="Create wireframe" data-demo-description="Reminder for the dev.io project. Due today at 4 pm."><strong>Create wireframe</strong><span>Today · 4 pm</span></button>
+                                <button type="button" class="preview-item" data-demo-detail="Review release notes" data-demo-description="Review the release notes with the team tomorrow morning."><strong>Review release notes</strong><span>Tomorrow · 10 am</span></button>
+                            </div>
+                        </section>
+                        <section class="board-panel" data-demo-panel="settings" hidden>
+                            <div class="board-heading"><strong>Settings</strong></div>
+                            <div class="preview-list">
+                                <button type="button" class="preview-item" data-demo-detail="Workspace settings" data-demo-description="Manage your workspace name, members, and project preferences."><strong>Workspace</strong><span>dev.io · 3 teammates</span></button>
+                                <button type="button" class="preview-item" data-demo-detail="Notifications" data-demo-description="Choose how and when Buggy sends you project updates."><strong>Notifications</strong><span>Email and reminder preferences</span></button>
+                            </div>
+                        </section>
+                        <section class="board-panel board-detail" data-demo-detail-panel hidden>
+                            <button type="button" class="preview-back" data-demo-back>← Back</button>
+                            <div class="board-heading"><strong data-demo-detail-title></strong></div>
+                            <p data-demo-detail-description></p>
+                        </section>
                     </div>
                 </div>
-                <div class="reminder-note"><strong>Reminders</strong><span>Create wireframe, due 4 pm</span></div>
-                <div class="task-note"><strong>Today's tasks</strong><span>Create wireframe</span></div>
+                <button type="button" class="reminder-note" data-demo-detail="Create wireframe" data-demo-description="Reminder for the dev.io project. Due today at 4 pm."><strong>Reminders</strong><span>Create wireframe, due 4 pm</span></button>
+                <button type="button" class="task-note" data-demo-detail="Your tasks today" data-demo-description="Create wireframe, review the dev.io release notes, and check in on the team."><strong>Today's tasks</strong><span>Create wireframe</span></button>
             </div>
         </div>
     </section>

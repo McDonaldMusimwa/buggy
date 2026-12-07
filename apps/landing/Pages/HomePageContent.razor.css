@@ -141,6 +141,7 @@
     grid-template-columns: 26% 74%;
     min-height: 390px;
     overflow: hidden;
+    position: relative;
 }
 
 .board-sidebar {
@@ -154,26 +155,66 @@
 }
 
 .board-brand {
+    background: transparent;
+    border: 0;
     color: #fff;
+    cursor: pointer;
     font-size: 0.95rem;
     margin: 0 0 12px;
     padding: 0 8px;
+    text-align: left;
 }
 
-.board-sidebar span {
+.board-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.board-navigation button {
+    background: transparent;
+    border: 0;
     border-radius: 7px;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
     padding: 9px 10px;
+    text-align: left;
 }
 
-.board-sidebar .selected {
+.board-navigation button:hover,
+.board-brand:hover {
+    color: #fff;
+}
+
+.board-navigation button.selected {
     background: #13251a;
     color: #fff;
     font-weight: 700;
 }
 
+.board-brand:focus-visible,
+.board-navigation button:focus-visible,
+.task-card:focus-visible,
+.preview-item:focus-visible,
+.preview-back:focus-visible,
+.reminder-note:focus-visible,
+.task-note:focus-visible {
+    outline: 2px solid #4dce7a;
+    outline-offset: 2px;
+}
+
 .board-content {
     min-width: 0;
     padding: 14px 12px;
+}
+
+.board-panel[hidden] {
+    display: none;
+}
+
+.board-panel {
+    height: 100%;
 }
 
 .board-heading {
@@ -225,9 +266,21 @@
     background: #fff;
     border: 1px solid #dce1d8;
     border-radius: 5px;
+    color: inherit;
+    cursor: pointer;
+    display: block;
+    font: inherit;
     margin-bottom: 8px;
     min-height: 92px;
     padding: 8px;
+    text-align: left;
+    width: 100%;
+}
+
+.task-card:hover,
+.preview-item:hover {
+    border-color: #9baa9d;
+    box-shadow: 0 3px 10px rgb(34 45 34 / 10%);
 }
 
 .bug-card {
@@ -266,8 +319,9 @@
     background: #afe1c4;
 }
 
-.task-card h3 {
+.task-card strong {
     color: #151a16;
+    display: block;
     font-size: clamp(0.58rem, 0.75vw, 0.74rem);
     font-weight: 700;
     line-height: 1.3;
@@ -282,14 +336,18 @@
 
 .reminder-note,
 .task-note {
+    border: 0;
     border-radius: 4px;
     box-shadow: 0 12px 28px rgb(0 0 0 / 14%);
+    color: inherit;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     gap: 5px;
     padding: 14px 16px;
     position: absolute;
     z-index: 1;
+    text-align: left;
 }
 
 .reminder-note {
@@ -325,6 +383,54 @@
 .reminder-note span,
 .task-note span {
     font-size: 0.85rem;
+}
+
+.preview-list {
+    display: grid;
+    gap: 9px;
+}
+
+.preview-item {
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid #dce1d8;
+    border-radius: 5px;
+    color: #151a16;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    font: inherit;
+    gap: 4px;
+    padding: 11px;
+    text-align: left;
+}
+
+.preview-item strong {
+    font-size: 0.75rem;
+}
+
+.preview-item span {
+    color: #69736b;
+    font-size: 0.65rem;
+}
+
+.board-detail p {
+    color: #566159;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.preview-back {
+    background: transparent;
+    border: 0;
+    color: #075e2a;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    padding: 4px 0;
 }
 
 .why-section {
@@ -601,7 +707,7 @@
         padding: 12px 6px;
     }
 
-    .board-sidebar span {
+    .board-navigation button {
         padding: 7px 5px;
     }
 
@@ -632,7 +738,7 @@
         padding: 2px 3px;
     }
 
-    .task-card h3 {
+    .task-card strong {
         font-size: 0.54rem;
     }
 
