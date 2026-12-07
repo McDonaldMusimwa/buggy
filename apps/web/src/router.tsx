@@ -7,6 +7,11 @@ import {
 } from '@tanstack/react-router'
 import { SignInPage } from './pages/auth/SignInPage'
 import { SignUpPage } from './pages/auth/SignUpPage'
+import {
+  AppLayout,
+  WorkspacePlaceholderPage,
+} from './pages/workspace/AppLayout'
+import { OverviewPage } from './pages/workspace/OverviewPage'
 
 const rootRoute = createRootRoute({
   component: Outlet,
@@ -36,7 +41,61 @@ const signUpRoute = createRoute({
   component: SignUpPage,
 })
 
-const routeTree = rootRoute.addChildren([signInRoute, signUpRoute])
+const workspaceRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/dashboard',
+  component: AppLayout,
+})
+
+const overviewRoute = createRoute({
+  getParentRoute: () => workspaceRoute,
+  path: '/',
+  component: OverviewPage,
+})
+
+const projectsRoute = createRoute({
+  getParentRoute: () => workspaceRoute,
+  path: 'projects',
+  component: () => <WorkspacePlaceholderPage title="Projects" />,
+})
+
+const reportsRoute = createRoute({
+  getParentRoute: () => workspaceRoute,
+  path: 'reports',
+  component: () => <WorkspacePlaceholderPage title="Reports" />,
+})
+
+const messagesRoute = createRoute({
+  getParentRoute: () => workspaceRoute,
+  path: 'messages',
+  component: () => <WorkspacePlaceholderPage title="Messages" />,
+})
+
+const billingRoute = createRoute({
+  getParentRoute: () => workspaceRoute,
+  path: 'billing',
+  component: () => <WorkspacePlaceholderPage title="Billing" />,
+})
+
+const settingsRoute = createRoute({
+  getParentRoute: () => workspaceRoute,
+  path: 'settings',
+  component: () => <WorkspacePlaceholderPage title="Settings" />,
+})
+
+const workspaceRouteTree = workspaceRoute.addChildren([
+  overviewRoute,
+  projectsRoute,
+  reportsRoute,
+  messagesRoute,
+  billingRoute,
+  settingsRoute,
+])
+const routeTree = rootRoute.addChildren([
+  signInRoute,
+  signUpRoute,
+  workspaceRouteTree,
+])
 
 export const router = createRouter({
   routeTree,

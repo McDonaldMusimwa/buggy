@@ -1,10 +1,14 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from '@tanstack/react-router'
 import { AuthStatusNote } from './AuthStatusNote'
 import { PasswordField } from './PasswordField'
 
 export function SignInPage() {
   const [submitted, setSubmitted] = useState(false)
+
+  useEffect(() => {
+    document.title = 'Buggy | Sign in'
+  }, [])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -72,10 +76,10 @@ export function SignInPage() {
               </Link>
             </p>
             <p>
-              <a className="auth-demo-link" href="/">
-                Try the demo
-              </a>{' '}
-              without an account
+              <Link className="auth-demo-link" to="/dashboard">
+                Try the interactive demo
+              </Link>{' '}
+              with sample data
             </p>
           </footer>
         </section>

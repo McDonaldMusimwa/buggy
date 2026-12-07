@@ -1,10 +1,14 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from '@tanstack/react-router'
 import { AuthStatusNote } from './AuthStatusNote'
 import { PasswordField } from './PasswordField'
 
 export function SignUpPage() {
   const [submitted, setSubmitted] = useState(false)
+
+  useEffect(() => {
+    document.title = 'Buggy | Sign up'
+  }, [])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
