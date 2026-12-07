@@ -5,8 +5,6 @@ namespace Platform.Landing.Pages
 {
     public class SigninModel : PageModel
     {
-        public void OnGet()
-        {
-        }
+        public IActionResult OnGet() => Redirect("/app/");
     }
 }
