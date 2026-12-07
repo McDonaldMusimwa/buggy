@@ -189,6 +189,8 @@
 .auth-options {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: space-between;
   margin: 1px 0 8px;
 }
@@ -206,6 +208,10 @@
   height: 14px;
   margin: 0;
   width: 14px;
+}
+
+.remember-option input:disabled {
+  cursor: not-allowed;
 }
 
 .auth-text-button {
@@ -240,6 +246,13 @@
 
 .auth-button:hover {
   background: #2f8954;
+}
+
+.auth-button:disabled,
+.auth-button:disabled:hover {
+  background: #8a9a8f;
+  border-color: #7a8a7f;
+  cursor: not-allowed;
 }
 
 .auth-form-note {

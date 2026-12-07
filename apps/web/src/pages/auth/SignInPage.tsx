@@ -1,14 +1,12 @@
-import { useState, type FormEvent } from 'react'
+import type { FormEvent } from 'react'
 import { Link } from '@tanstack/react-router'
+import { ApiStatusNote } from './ApiStatusNote'
 import { AuthStatusNote } from './AuthStatusNote'
 import { PasswordField } from './PasswordField'
 
 export function SignInPage() {
-  const [submitted, setSubmitted] = useState(false)
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSubmitted(true)
   }
 
   return (
@@ -50,18 +48,19 @@ export function SignInPage() {
 
             <div className="auth-options">
               <label className="remember-option" htmlFor="remember-me">
-                <input id="remember-me" name="rememberMe" type="checkbox" />
-                <span>Keep me signed in</span>
+                <input disabled id="remember-me" name="rememberMe" type="checkbox" />
+                <span>Remember me (not available yet)</span>
               </label>
               <button className="auth-text-button" disabled type="button">
-                Forgot password?
+                Forgot password? (not available yet)
               </button>
             </div>
 
-            <button className="auth-button" type="submit">
+            <button className="auth-button" disabled type="submit">
               Sign in
             </button>
-            <AuthStatusNote action="Sign-in" submitted={submitted} />
+            <AuthStatusNote action="Sign-in" />
+            <ApiStatusNote />
           </form>
 
           <footer className="auth-footer">
@@ -73,9 +72,8 @@ export function SignInPage() {
             </p>
             <p>
               <a className="auth-demo-link" href="/">
-                Try the demo
+                Visit the Buggy homepage
               </a>{' '}
-              without an account
             </p>
           </footer>
         </section>

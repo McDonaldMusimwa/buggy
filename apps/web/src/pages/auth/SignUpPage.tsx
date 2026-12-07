@@ -1,14 +1,12 @@
-import { useState, type FormEvent } from 'react'
+import type { FormEvent } from 'react'
 import { Link } from '@tanstack/react-router'
+import { ApiStatusNote } from './ApiStatusNote'
 import { AuthStatusNote } from './AuthStatusNote'
 import { PasswordField } from './PasswordField'
 
 export function SignUpPage() {
-  const [submitted, setSubmitted] = useState(false)
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSubmitted(true)
   }
 
   return (
@@ -21,7 +19,7 @@ export function SignUpPage() {
             No card needed. Then R199, R499 or R999 a month. Pick your plan later.
           </p>
           <a className="auth-secondary-button" href="/">
-            Try the demo first
+            Visit the Buggy homepage
           </a>
         </aside>
 
@@ -65,10 +63,11 @@ export function SignUpPage() {
               minLength={8}
             />
 
-            <button className="auth-button" type="submit">
+            <button className="auth-button" disabled type="submit">
               Start 14-day free trial
             </button>
-            <AuthStatusNote action="Account creation" submitted={submitted} />
+            <AuthStatusNote action="Account creation" />
+            <ApiStatusNote />
           </form>
 
           <footer className="auth-footer">
