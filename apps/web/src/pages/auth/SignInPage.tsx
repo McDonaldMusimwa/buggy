@@ -1,10 +1,9 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { Link } from '@tanstack/react-router'
-import { AuthStatusNote } from './AuthStatusNote'
+import { useEffect, type FormEvent } from 'react'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { PasswordField } from './PasswordField'
 
 export function SignInPage() {
-  const [submitted, setSubmitted] = useState(false)
+  const navigate = useNavigate()
 
   useEffect(() => {
     document.title = 'Buggy | Sign in'
@@ -12,7 +11,12 @@ export function SignInPage() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSubmitted(true)
+    if (!event.currentTarget.checkValidity()) {
+      event.currentTarget.reportValidity()
+      return
+    }
+
+    void navigate({ to: '/dashboard' })
   }
 
   return (
@@ -65,7 +69,6 @@ export function SignInPage() {
             <button className="auth-button" type="submit">
               Sign in
             </button>
-            <AuthStatusNote action="Sign-in" submitted={submitted} />
           </form>
 
           <footer className="auth-footer">

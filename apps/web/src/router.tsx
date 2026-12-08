@@ -92,6 +92,7 @@ const workspaceRouteTree = workspaceRoute.addChildren([
   billingRoute,
   settingsRoute,
 ])
+
 const routeTree = rootRoute.addChildren([
   signInRoute,
   signUpRoute,
@@ -100,7 +101,7 @@ const routeTree = rootRoute.addChildren([
 
 export const router = createRouter({
   routeTree,
-  basepath: import.meta.env.BASE_URL.replace(/\/$/, ''),
+  basepath: import.meta.env.BASE_URL.replace(/\/+$/, '') || '/',
 })
 
 declare module '@tanstack/react-router' {
