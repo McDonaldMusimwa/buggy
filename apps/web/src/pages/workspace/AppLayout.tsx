@@ -50,7 +50,7 @@ function WorkspaceIcon({ name }: { name: IconName }) {
 
 const navigationItems: { icon: IconName; label: string; to: string }[] = [
   { icon: 'home', label: 'Overview', to: '/dashboard' },
-  { icon: 'projects', label: 'Projects', to: '/dashboard/projects' },
+  { icon: 'projects', label: 'Boards', to: '/dashboard/boards' },
   { icon: 'reports', label: 'Reports', to: '/dashboard/reports' },
   { icon: 'messages', label: 'Messages', to: '/dashboard/messages' },
   { icon: 'billing', label: 'Billing', to: '/dashboard/billing' },
@@ -118,7 +118,7 @@ export function AppLayout() {
             value={selectedProject}
           >
             <option>All projects</option>
-            <option>Buggy</option>
+            <option>shop.app</option>
             <option>Marketing website</option>
           </select>
 

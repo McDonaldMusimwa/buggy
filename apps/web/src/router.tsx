@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-router'
 import { SignInPage } from './pages/auth/SignInPage'
 import { SignUpPage } from './pages/auth/SignUpPage'
+import { BoardPage } from './pages/workspace/BoardPage'
 import {
   AppLayout,
   WorkspacePlaceholderPage,
@@ -53,10 +54,10 @@ const overviewRoute = createRoute({
   component: OverviewPage,
 })
 
-const projectsRoute = createRoute({
+const boardsRoute = createRoute({
   getParentRoute: () => workspaceRoute,
-  path: 'projects',
-  component: () => <WorkspacePlaceholderPage title="Projects" />,
+  path: 'boards',
+  component: BoardPage,
 })
 
 const reportsRoute = createRoute({
@@ -85,7 +86,7 @@ const settingsRoute = createRoute({
 
 const workspaceRouteTree = workspaceRoute.addChildren([
   overviewRoute,
-  projectsRoute,
+  boardsRoute,
   reportsRoute,
   messagesRoute,
   billingRoute,
